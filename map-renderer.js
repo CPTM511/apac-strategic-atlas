@@ -151,7 +151,8 @@ function createAtlasRenderer(root, initialCamera, onSelect, onCameraChange, onVi
       if (next !== candidate) return;
       next.host = host("3d");
       await new Promise((resolve, reject) => {
-        const timer = setTimeout(() => reject(new Error("Terrain took too long to load")), 15000);
+        // Keep the flat map playable while the initial elevation tiles load on slower connections.
+        const timer = setTimeout(() => reject(new Error("Terrain took too long to load")), 45_000);
         next.cancel = () => reject(new Error("Terrain switch cancelled"));
         const settle = (callback, value) => {
           clearTimeout(timer);
