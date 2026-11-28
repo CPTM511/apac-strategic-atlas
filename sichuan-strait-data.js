@@ -1,0 +1,87 @@
+const sichuanStraitScenario = (() => {
+  const core = corridorScenario;
+  const opening = {production: 12, land: 8, tuas: 9, ptp: 5, rail: 4, beibu: 7};
+  return {
+    ...core,
+    id: "sichuan-strait",
+    title: ["四川—海峡沙盒", "Sichuan–Strait Sandbox"],
+    version: "sichuan-strait-2024-v1",
+    rulesetVersion: "corridor-v2",
+    bounds: [[102.8, 0.8], [113.0, 32.15]],
+    focusAreas: {
+      sichuan: {label: ["成都铁路港", "Chengdu rail hub"], bounds: [[102.85, 29.7], [105.8, 31.9]]},
+      qinzhou: {label: ["钦州转运", "Qinzhou transfer"], bounds: [[107.4, 20.7], [109.7, 23.0]]},
+      strait: {label: ["新加坡—柔佛", "Singapore–Johor"], bounds: core.bounds},
+    },
+    regions: {
+      sichuan: {
+        label: ["四川", "Sichuan"], opening: 70, income: 6, overhead: 7,
+        intro: ["在成都铁路港选择扩建或降本，货物经钦州出海", "Expand rail capacity or cut costs at Chengdu for freight via Qinzhou"],
+        first: ["qingbaijiang-siding", "qingbaijiang-digital"], source: "sichuanGDP",
+        fact: ["2024 年四川地区生产总值为 6.4697 万亿元，按当年价格。", "Sichuan recorded CNY 6.4697 trillion in GDP in 2024 at current prices."],
+      },
+      ...core.regions,
+    },
+    openings: {sichuan: opening, singapore: opening, johor: opening},
+    limits: {...core.limits, rail: ["成都—钦州铁路", "Chengdu–Qinzhou rail"], beibu: ["钦州—新加坡海运", "Qinzhou–Singapore sea link"]},
+    nodes: {
+      ...core.nodes,
+      senai: {...core.nodes.senai, minZoom: 6.4},
+      "jb-sentral": {...core.nodes["jb-sentral"], minZoom: 6.4},
+      ptp: {...core.nodes.ptp, minZoom: 6.4},
+      qingbaijiang: {owner: "sichuan", point: [104.327, 30.905], type: "rail", limit: "rail", source: "westernLandSea",
+        label: ["成都国际铁路港", "Chengdu International Railway Port"],
+        note: ["西部陆海新通道把四川铁路货运接到北部湾。剧本从青白江代表点发运。", "The land–sea corridor links Sichuan rail freight with Beibu Gulf. The scenario uses a representative location in Qingbaijiang."]},
+      qinzhou: {owner: null, point: [108.649, 21.666], type: "port", limit: "beibu", source: "qinzhouSea",
+        label: ["钦州港", "Qinzhou Port"],
+        note: ["广西钦州在现实通道中承担铁路与海运换装。剧本以港区代表点表示中转。", "Qinzhou, Guangxi, connects rail and maritime freight on the corridor. This marker represents the port’s transfer role."]},
+    },
+    edges: {
+      ...core.edges,
+      "chengdu-rail": {from: "qingbaijiang", to: "qinzhou", limit: "rail", via: [[106.4, 29.5], [106.65, 26.6], [108.3, 22.82]]},
+      "beibu-sea": {from: "qinzhou", to: "tuas", limit: "beibu", via: [[108.75, 21.11], [108.84, 19.98],
+        [109.2, 18.27], [110.8, 14.2], [109.2, 10.3], [106.3, 6.1], [104.48, 2.4], [104.07, 1.12], [103.83, 1.12]]},
+    },
+    rates: {...core.rates, "rail-cost": {points: 2}, "sea-cost": {points: 2}, "sichuan-tuas-fee": {points: 4, recipient: "singapore"}},
+    background: {
+      owner: "sichuan", limit: "tuas", revenue: 18, cost: 6,
+      route: {id: "via-qinzhou", origin: "qingbaijiang", color: "#8cc7f3",
+        label: ["四川铁海联运", "Sichuan rail–sea freight"], source: "qinzhouSea",
+        path: ["chengdu-rail", "beibu-sea", "tuas-sea"], rates: ["rail-cost", "sea-cost", "sichuan-tuas-fee"]},
+    },
+    projects: {
+      ...core.projects,
+      "qingbaijiang-siding": {node: "qingbaijiang", plot: "rail-yard", cost: 24, years: 2, upkeep: 2, available: 1,
+        label: ["铁路装卸线扩建", "Rail Loading Expansion"],
+        detail: ["投运后，成都到钦州的铁路每年多发 2 批。", "Once open, rail from Chengdu to Qinzhou can carry 2 more lots per year."], limits: {rail: 2}},
+      "qingbaijiang-digital": {node: "qingbaijiang", plot: "rail-yard", cost: 15, years: 1, upkeep: 1, available: 1,
+        label: ["铁海联运单证升级", "Intermodal Documentation Upgrade"],
+        detail: ["四川货物每批节省 1 点铁路成本。", "Save 1 point in rail costs for each lot from Sichuan."], rates: {"rail-cost": -1}},
+      "qingbaijiang-schedule": {node: "qingbaijiang", plot: "scheduling", cost: 15, years: 1, upkeep: 1, available: 2,
+        label: ["班列排期优化", "Freight Train Scheduling"],
+        detail: ["成都到钦州的铁路每年多发 1 批。", "Move 1 more lot per year by rail from Chengdu to Qinzhou."], limits: {rail: 1}},
+    },
+    events: [
+      {orders: 12, background: 6, label: ["海峡开局", "Strait opening"]},
+      {orders: 12, background: 6, label: ["港口排期开放", "Port slots open"]},
+      {orders: 12, background: 6, limits: {rail: -3}, label: ["成都—钦州铁路检修", "Chengdu–Qinzhou rail maintenance"]},
+      {orders: 13, background: 7, label: ["两地出口订单增加", "Export orders rise"]},
+      {orders: 12, background: 6, limits: {beibu: -3}, label: ["北部湾航线减容", "Reduced Beibu Gulf sailings"]},
+      {orders: 11, background: 5, label: ["外部订单回落", "External orders soften"]},
+      {orders: 14, background: 7, limits: {tuas: -5}, label: ["旺季大士港泊位维护", "Tuas berth maintenance in peak season"]},
+      {orders: 12, background: 6, limits: {land: -5}, label: ["跨境陆运减容", "Lower cross-border road capacity"]},
+      {orders: 12, background: 7, label: ["四川订单增长", "Sichuan orders rise"]},
+      {orders: 11, background: 6, label: ["需求趋稳", "Demand stabilises"]},
+      {orders: 11, background: 6, label: ["年末出货", "Late-year freight"]},
+      {orders: 11, background: 6, label: ["长期订单收官", "Final export orders"]},
+    ],
+    goals: {fromYear: 10, deliveryPercent: 80},
+    sources: {
+      westernLandSea: [["国家铁路局 · 西部陆海新通道", "National Railway Administration · Western Land–Sea Corridor"],
+        "https://source.nra.gov.cn/xwzx/tpsp/spxx/202411/t20241112_347207.shtml"],
+      qinzhouSea: [["PSA Singapore · 成都、钦州与新加坡多式联运", "PSA Singapore · Chengdu, Qinzhou and Singapore multimodal freight"],
+        "https://www.singaporepsa.com/wp-content/uploads/2024/09/Sustainability-at-PSA-Singapore-2023.pdf"],
+    },
+  };
+})();
+freezeScenarioInputs(sichuanStraitScenario);

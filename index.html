@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="免费的亚太回合策略试玩。在真实地图上建设、预约运力、争取订单。支持中英双语，电脑和手机浏览器即开即玩。">
+  <title>亚太战略地图 · 免费试玩 | APAC Strategic Atlas</title>
+  <link rel="canonical" href="https://cptm511.github.io/apac-strategic-atlas/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cptm511.github.io/apac-strategic-atlas/">
+  <meta property="og:title" content="亚太战略地图 · 免费试玩 | APAC Strategic Atlas">
+  <meta property="og:description" content="在真实亚太地图上建设、预约运力、争取订单。Free turn-based strategy in your browser.">
+  <meta property="og:image" content="https://cptm511.github.io/apac-strategic-atlas/assets/playtest-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="亚太战略地图的海峡经营画面 | Strait campaign in APAC Strategic Atlas">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="亚太战略地图 · 免费试玩 | APAC Strategic Atlas">
+  <meta name="twitter:description" content="从新加坡大士港开局，在真实亚太地图上建设、预约运力、结算货流。电脑和手机浏览器直接试玩。">
+  <meta name="twitter:image" content="https://cptm511.github.io/apac-strategic-atlas/assets/playtest-preview.jpg">
+  <meta name="twitter:image:alt" content="亚太战略地图的新加坡—柔佛走廊经营画面">
+  <link rel="icon" href="assets/compass.png" type="image/png">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="development.css">
+  <script defer src="corridor-campaigns.js"></script>
+  <script defer src="vendor/leaflet/leaflet.js"></script>
+  <script defer src="assets/geography-lite.js"></script>
+  <script defer src="assets/indicators.js"></script>
+  <script defer src="assets/tile-index.js"></script>
+  <script defer src="assets/detail-index.js"></script>
+  <script defer src="fieldwork.js"></script>
+  <script defer src="i18n.js"></script>
+  <script defer src="development-data.js"></script>
+  <script defer src="development-model.js"></script>
+  <script defer src="development-storage.js"></script>
+  <script defer src="map-data.js"></script>
+  <script defer src="atlas-statistics.js"></script>
+  <script defer src="map-2d.js"></script>
+  <script defer src="map-renderer.js"></script>
+  <script defer src="development-view.js"></script>
+  <script defer src="atlas-statistics-view.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="identity">
+      <div class="seal" aria-hidden="true"><span></span></div>
+      <h1 data-text="title">亚太战略地图</h1>
+    </div>
+    <div class="map-navigation">
+      <nav class="scenes mode-switch" data-label="modes" aria-label="地图模式">
+        <button type="button" data-mode="explore" data-text="explore" aria-pressed="true">探索</button>
+        <button type="button" data-mode="develop" data-text="develop" aria-pressed="false">发展</button>
+      </nav>
+      <nav class="scenes" id="scene-nav" data-label="views" aria-label="地图视角">
+        <button type="button" data-scene="overview" data-text="overview" aria-pressed="true">亚太全景</button>
+        <button type="button" data-scene="malacca" data-text="malacca" aria-pressed="false">马六甲海峡</button>
+        <button type="button" data-scene="singapore" data-text="singapore" aria-pressed="false">新加坡近景</button>
+      </nav>
+      <nav class="scenes" id="development-nav" data-label="views" hidden>
+        <button type="button" data-dev-action="regions" data-text="starts">选择开局</button>
+        <button type="button" data-dev-action="rules" data-text="rules">游戏规则</button>
+        <button type="button" data-dev-action="saves" data-text="saves">存档</button>
+      </nav>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="top-action" id="search-open"><span class="search-mark" aria-hidden="true"></span><span data-text="search">查找</span></button>
+      <button type="button" class="top-action" data-sources data-text="sources">数据来源</button>
+      <button type="button" class="top-action language-toggle" id="language" data-label="language" lang="en">English</button>
+    </div>
+  </header>
+
+  <main class="atlas" data-label="map" aria-label="交互地图">
+    <div id="map"></div>
+    <div class="map-shadow" aria-hidden="true"></div>
+    <div id="map-status" class="map-status" role="status" data-text="loading">正在绘制地形</div>
+    <div class="map-left">
+      <section class="control-surface" id="corridor-layers" hidden></section>
+      <section class="control-surface layers" id="explore-layers" data-label="layers">
+        <h2 data-text="layers">图层</h2>
+        <div class="layer-buttons" id="layer-buttons"></div>
+      </section>
+      <div class="control-surface camera" data-label="controls">
+        <button type="button" id="zoom-in" data-label="zoom-in" data-tip="zoom-in">+</button>
+        <button type="button" id="zoom-out" data-label="zoom-out" data-tip="zoom-out">−</button>
+        <button type="button" id="compass" data-label="north" data-tip="north"><span class="compass-needle" aria-hidden="true"></span></button>
+        <button type="button" id="pitch" aria-pressed="false" data-tip="pitch">3D</button>
+        <button type="button" id="grid" aria-pressed="false" data-label="grid" data-tip="grid"><span class="grid-mark" aria-hidden="true">⬡</span></button>
+      </div>
+      <div id="view-status" class="control-surface view-status" role="status" hidden></div>
+    </div>
+
+    <div class="scale-and-legend">
+      <section class="control-surface legend" data-label="legend" id="legend"></section>
+      <div id="scale"></div>
+    </div>
+    <aside class="inspector control-surface" id="inspector" data-label="inspector"></aside>
+    <section class="control-surface development-dock" id="development-dock" hidden></section>
+    <div id="development-announcement" class="visually-hidden" role="status" aria-live="polite"></div>
+    <div class="map-footer">
+      <span class="mouse-help" data-text="mouse">拖动平移 · 滚轮缩放 · 右键拖动旋转</span>
+      <button type="button" data-sources data-text="credits" data-label="sources">Mapzen · Natural Earth · ESA · SLA · © OpenStreetMap</button>
+    </div>
+  </main>
+
+  <dialog id="search-dialog" class="atlas-dialog" aria-labelledby="search-title">
+    <div class="dialog-head"><h2 id="search-title" data-text="find-place">查找地点</h2><button type="button" data-close-dialog data-label="close">×</button></div>
+    <input id="search" type="search" data-label="query" placeholder="国家、地区、城市或港口" autocomplete="off">
+    <div id="search-results" class="search-results"></div>
+  </dialog>
+
+  <dialog id="sources-dialog" class="atlas-dialog sources-dialog" aria-labelledby="sources-title">
+    <div class="dialog-head"><h2 id="sources-title" data-text="methods">数据来源与统计口径</h2><button type="button" data-close-dialog data-label="close">×</button></div>
+    <div id="sources-body"></div>
+  </dialog>
+  <dialog id="development-dialog" class="atlas-dialog sources-dialog" aria-labelledby="development-title">
+    <div class="dialog-head"><h2 id="development-title"></h2><button type="button" data-close-dialog data-label="close">×</button></div>
+    <div id="development-dialog-body"></div>
+  </dialog>
+</body>
+</html>
