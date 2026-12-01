@@ -1,0 +1,59 @@
+.corridor-mode .inspector:has(.corridor-opening-compare) .inspector-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #203a3c;
+}
+.corridor-opening-region h3 { scroll-margin-top: 46px; }
+.corridor-opening-back { min-height: 42px; margin-bottom: 10px; }
+.corridor-opening-controls { display: grid; gap: 9px; margin-top: 12px; }
+.corridor-opening-controls label { display: grid; gap: 4px; min-width: 0; }
+.corridor-opening-controls label span { color: var(--muted); font-size: .875rem; }
+.corridor-opening-controls select {
+  background: #102a2e;
+  color: var(--ink);
+  border: 1px solid var(--stroke);
+  border-radius: 4px;
+  font: inherit;
+  font-size: .875rem;
+  min-height: 42px;
+  min-width: 0;
+  width: 100%;
+  padding: 6px 8px;
+}
+.corridor-opening-pair, .corridor-opening-years {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.corridor-opening-years button { min-height: 42px; }
+.corridor-opening-calendar ul { list-style: none; margin: 0; padding: 0 0 4px; }
+.corridor-opening-calendar li { display: grid; grid-template-columns: 3.2rem 1fr; gap: 8px; padding: 5px 0; }
+.corridor-opening-calendar li span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.corridor-opening-region { margin-top: 14px; border-top: 1px solid var(--stroke); }
+.corridor-opening-region h3 { color: var(--gold); }
+.corridor-opening-region p { margin-block: 6px 9px; }
+.corridor-opening-metrics { margin-block: 7px 11px; table-layout: fixed; }
+.corridor-opening-metrics th, .corridor-opening-metrics td { padding-block: 6px; overflow-wrap: anywhere; }
+.corridor-opening-metrics thead th { vertical-align: bottom; }
+.corridor-opening-metrics th small { display: block; color: var(--muted); font-size: .72rem; }
+.corridor-opening-routes { display: grid; gap: 4px; margin-top: 8px; }
+.corridor-opening-route {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  min-height: 42px;
+  text-align: start;
+}
+.corridor-opening-route strong { font-size: .81rem; font-variant-numeric: tabular-nums; }
+.corridor-opening-years [aria-pressed="true"], .corridor-opening-route[aria-pressed="true"] {
+  background: #524832;
+  border-color: var(--gold);
+  color: #fbefcf;
+}
+.corridor-opening-start { width: 100%; min-height: 44px; margin-top: 9px; }
+
+@media (max-width: 650px) {
+  .corridor-mode .inspector:has(.corridor-opening-compare) { max-height: 54%; }
+}
